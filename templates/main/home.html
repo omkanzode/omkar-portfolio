@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of a Python Full Stack Developer">
+  <title>{% if profile %}{{ profile.name }}{% else %}Omkar Kanzode{% endif %} | Portfolio</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script defer src="{% static 'js/script.js' %}"></script>
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="#home">OK<span>.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  <nav id="nav-links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">HELLO, I'M</p>
+    <h1>{% if profile %}{{ profile.name }}{% else %}Omkar Kanzode{% endif %}</h1>
+    <h2><span class="typing">{% if profile %}{{ profile.headline }}{% else %}Python Full Stack Developer{% endif %}</span></h2>
+    <p class="lead">{% if profile %}{{ profile.short_bio }}{% else %}I create modern, responsive and useful web applications with Python and Django.{% endif %}</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">Explore Projects</a>
+      {% if resume %}<a class="btn secondary" href="{{ resume.file.url }}" target="_blank" rel="noopener">Download Resume</a>{% endif %}
+    </div>
+    <div class="socials">
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-photo reveal">
+    {% if profile and profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.name }}">{% else %}
+    <div class="photo-placeholder">Add your<br>photo in Admin</div>{% endif %}
+    <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+  </div>
+</section>
+
+
+<section class="section about" id="about">
+    <p class="eyebrow">GET TO KNOW ME</p>
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <p class="section-text">
+        {% if profile and profile.about %}
+            {{ profile.about|linebreaksbr }}
+        {% else %}
+            I am a passionate Python Full Stack Developer with a strong
+            interest in building dynamic, responsive, and user-friendly
+            web applications.
+
+            I have technical knowledge of Python, Django, HTML5, CSS3,
+            JavaScript (ES6), React.js, SQL, and MySQL.
+
+            I enjoy developing web applications, working with databases,
+            implementing CRUD operations, and building backend functionality
+            using Django.
+
+            I am continuously improving my programming skills, exploring
+            new technologies, and solving real-world problems through
+            practical projects. My goal is to become a skilled Full Stack
+            Developer and contribute to innovative software development.
+        {% endif %}
+    </p>
+</section>
+
+
+
+<section class="section" id="skills">
+    <p class="eyebrow">WHAT I WORK WITH</p>
+
+    <h2 class="section-title">
+        Technical <span>Skills</span>
+    </h2>
+
+    <div class="skill-grid">
+
+        <!-- Python -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="45">
+            <div class="skill-heading">
+                <strong>Python</strong>
+                <span>85%</span>
+            </div>
+            <div class="progress"><span style="width:85%"></span></div>
+            <small>Programming Language</small>
+        </article>
+
+        <!-- Django -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" width="45">
+            <div class="skill-heading">
+                <strong>Django</strong>
+                <span>80%</span>
+            </div>
+            <div class="progress"><span style="width:80%"></span></div>
+            <small>Backend Framework</small>
+        </article>
+
+        <!-- HTML -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="45">
+            <div class="skill-heading">
+                <strong>HTML5</strong>
+                <span>90%</span>
+            </div>
+            <div class="progress"><span style="width:90%"></span></div>
+            <small>Frontend Development</small>
+        </article>
+
+        <!-- CSS -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="45">
+            <div class="skill-heading">
+                <strong>CSS3</strong>
+                <span>85%</span>
+            </div>
+            <div class="progress"><span style="width:85%"></span></div>
+            <small>Frontend Development</small>
+        </article>
+
+        <!-- JavaScript -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="45">
+            <div class="skill-heading">
+                <strong>JavaScript (ES6)</strong>
+                <span>75%</span>
+            </div>
+            <div class="progress"><span style="width:75%"></span></div>
+            <small>Programming Language</small>
+        </article>
+
+        <!-- React -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" width="45">
+            <div class="skill-heading">
+                <strong>React.js</strong>
+                <span>70%</span>
+            </div>
+            <div class="progress"><span style="width:70%"></span></div>
+            <small>Frontend Library</small>
+        </article>
+
+        <!-- SQL -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" width="45">
+            <div class="skill-heading">
+                <strong>SQL</strong>
+                <span>80%</span>
+            </div>
+            <div class="progress"><span style="width:80%"></span></div>
+            <small>Database Query Language</small>
+        </article>
+
+        <!-- MySQL -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg" alt="MySQL" width="45">
+            <div class="skill-heading">
+                <strong>MySQL</strong>
+                <span>80%</span>
+            </div>
+            <div class="progress"><span style="width:80%"></span></div>
+            <small>Database Management</small>
+        </article>
+
+        <!-- Bootstrap -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="45">
+            <div class="skill-heading">
+                <strong>Bootstrap</strong>
+                <span>80%</span>
+            </div>
+            <div class="progress"><span style="width:80%"></span></div>
+            <small>CSS Framework</small>
+        </article>
+
+        <!-- Tailwind -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" width="45">
+            <div class="skill-heading">
+                <strong>Tailwind CSS</strong>
+                <span>75%</span>
+            </div>
+            <div class="progress"><span style="width:75%"></span></div>
+            <small>CSS Framework</small>
+        </article>
+
+        <!-- Git -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="45">
+            <div class="skill-heading">
+                <strong>Git</strong>
+                <span>75%</span>
+            </div>
+            <div class="progress"><span style="width:75%"></span></div>
+            <small>Version Control</small>
+        </article>
+
+        <!-- GitHub -->
+        <article class="skill-card reveal">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" width="45">
+            <div class="skill-heading">
+                <strong>GitHub</strong>
+                <span>75%</span>
+            </div>
+            <div class="progress"><span style="width:75%"></span></div>
+            <small>Code Hosting Platform</small>
+        </article>
+
+    </div>
+</section>
+
+
+<section class="section" id="projects">
+  <p class="eyebrow">SOME THINGS I'VE BUILT</p><h2 class="section-title">My <span>Projects</span></h2>
+  <div class="project-grid">
+    {% for project in projects %}
+    <article class="project-card reveal">
+      {% if project.image %}<img class="project-image" src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="project-image image-placeholder">PROJECT</div>{% endif %}
+      <div class="project-content"><h3>{{ project.title }}</h3><p>{{ project.description }}</p><small>{{ project.technologies }}</small>
+        <div class="project-links">{% if project.github_link %}<a href="{{ project.github_link }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}{% if project.live_link %}<a href="{{ project.live_link }}" target="_blank" rel="noopener">Live Demo ↗</a>{% endif %}</div>
+      </div>
+    </article>
+    {% empty %}<p class="section-text">Your projects will appear here after you add them in Django Admin.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <p class="eyebrow">LET'S CONNECT</p><h2 class="section-title">Send Me a <span>Message</span></h2>
+  <p class="section-text">Have an opportunity, question or feedback? Send me a message.</p>
+  {% if messages %}{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}{% endif %}
+  <form class="contact-form" method="post" action="{% url 'feedback' %}">
+    {% csrf_token %}
+    {{ feedback_form.name }}{{ feedback_form.email }}{{ feedback_form.subject }}{{ feedback_form.message }}
+    <button class="btn primary" type="submit">Send Feedback</button>
+  </form>
+</section>
+</main>
+<footer><p>© {% now "Y" %} {% if profile %}{{ profile.name }}{% else %}Omkar Kanzode{% endif %}. Built with Django.</p><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
